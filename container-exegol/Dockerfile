@@ -29,9 +29,11 @@ COPY ./.agents /root/workspace/.agents
 # read by pi regardless of --no-context-files)
 COPY ./APPEND_SYSTEM.md /opt/cairn/APPEND_SYSTEM.md
 COPY ./cairn-agent-dir.sh /etc/profile.d/cairn-agent-dir.sh
+COPY ./exegol-tools-path.sh /etc/profile.d/10-exegol-tools.sh
 RUN mkdir -p /tmp/cairn-pi/pi-deepseek-v4.1-flash && \
     cp /opt/cairn/APPEND_SYSTEM.md /tmp/cairn-pi/pi-deepseek-v4.1-flash/APPEND_SYSTEM.md && \
-    chmod +x /etc/profile.d/cairn-agent-dir.sh
+    sed -i 's/\r$//' /etc/profile.d/cairn-agent-dir.sh /etc/profile.d/10-exegol-tools.sh && \
+    chmod +x /etc/profile.d/cairn-agent-dir.sh /etc/profile.d/10-exegol-tools.sh
 
 ENV TZ=Asia/Seoul
 ENV PYTHONUNBUFFERED=1
